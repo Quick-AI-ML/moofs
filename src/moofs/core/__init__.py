@@ -15,3 +15,5 @@ __all__ = [
     "Solution", "population_F", "dominates", "fast_non_dominated_sort",
     "crowding_distance", "environmental_selection", "nondominated", "sdr_sort",
 ]
+
+__version__ = "0.2.0.post1"
