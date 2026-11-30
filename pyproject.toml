@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moofs"
-version = "0.2.0"
+version = "0.2.0.post1"
 description = "Multi-objective feature selection with a scikit-learn API: MOFS-RFGA, NSGA-II, NSGA-II/SDR, SPEA2, SparseEA, Pareto-front visualization and PlatEMO-compatible metrics"
 readme = "README.md"
 authors = [{ name = "Herman Tcheneghon Motcheyo" }]
