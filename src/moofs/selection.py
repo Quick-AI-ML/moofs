@@ -19,13 +19,8 @@ from sklearn.base import BaseEstimator
 from sklearn.feature_selection import SelectorMixin
 from sklearn.utils.validation import check_is_fitted
 
-from .algorithms import MOFSRFGA, NSGA2
+from .algorithms import ALGORITHMS as _ALGORITHMS
 from .core.problem import FeatureSelectionProblem
-
-_ALGORITHMS = {
-    "mofs-rfga": MOFSRFGA,
-    "nsga2": NSGA2,
-}
 
 
 class MOFSSelector(SelectorMixin, BaseEstimator):
@@ -37,9 +32,13 @@ class MOFSSelector(SelectorMixin, BaseEstimator):
 
     Parameters
     ----------
-    algorithm : {"mofs-rfga", "nsga2"}, default="mofs-rfga"
+    algorithm : {"mofs-rfga", "nsga2", "nsga2-sdr", "spea2", "sparseea"}, default="mofs-rfga"
         Search algorithm. MOFS-RFGA (Xue, Zhu & Neri, 2023) is the
-        ReliefF-guided hybrid; NSGA-II is the classic baseline.
+        ReliefF-guided hybrid; NSGA-II and SPEA2 are the classic baselines; NSGA-II/SDR
+        (Tian et al., 2019) replaces Pareto dominance by the SDR;
+        SparseEA (Tian et al., 2019) targets sparse solutions, i.e. small
+        subsets among many features. SparseEA spends ``n_features``
+        evaluations of ``max_evals`` scoring the features.
     pop_size : int, default=60
         Population size N.
     max_evals : int, default=5000
@@ -50,7 +49,7 @@ class MOFSSelector(SelectorMixin, BaseEstimator):
         "min_features" = smallest subset.
     sc : array-like, optional
         Precomputed feature scores for MOFS-RFGA (defaults to built-in
-        ReliefF). Ignored by NSGA-II.
+        ReliefF). Ignored by the other algorithms.
     random_state : int, optional
         Seed for reproducibility.
     verbose : bool, default=False

@@ -19,6 +19,9 @@ nav:
   - Algorithms:
       - MOFS-RFGA: algorithms/mofs_rfga.md
       - NSGA-II: algorithms/nsga2.md
+      - NSGA-II/SDR: algorithms/nsga2_sdr.md
+      - SPEA2: algorithms/spea2.md
+      - SparseEA: algorithms/sparseea.md
   - API reference: api.md
 plugins:
   - search
