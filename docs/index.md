@@ -78,7 +78,7 @@ what every algorithm in `moofs` searches for, and what `result.F` returns.
 pip install moofs
 ```
 
-Requires Python ≥ 3.9. Core dependencies: `numpy`, `pandas`, `scikit-learn`,
+Requires Python ≥ 3.10. Core dependencies: `numpy`, `pandas`, `scikit-learn`,
 `matplotlib`.
 
 ## Minimal example

@@ -25,7 +25,9 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 - Single algorithm registry (`moofs.algorithms.ALGORITHMS`) shared by the
   package and `MOFSSelector`.
-- CI now tests Python 3.9 to 3.14.
+- CI now tests Python 3.10 to 3.14.
+- Python 3.9 (end of life since October 2025) is no longer supported;
+  moofs now requires Python >= 3.10.
 - Project URLs point to `github.com/Quick-AI-ML/moofs`.
 
 ### Planned
