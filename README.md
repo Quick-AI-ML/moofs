@@ -96,6 +96,15 @@ Implementations are traceable to their source papers, and ambiguities are docume
 
 MIT — see [LICENSE](LICENSE).
 
+## Supporting moofs
+
+`moofs` is developed and maintained by [Herman Motcheyo](https://github.com/Herman-Motcheyo) as an independent open-source project. If it is useful to your research or your organization, here is how you can help it grow:
+
+- ⭐ **Star the repository** and **cite moofs** in your papers (see [Citing](#citing)): this is what keeps research software alive.
+- 💬 **Share your use case**: open an [issue](https://github.com/Quick-AI-ML/moofs/issues) to tell us how you use moofs, report a bug or request an algorithm.
+- 💖 **Sponsor the project** through [GitHub Sponsors](https://github.com/sponsors/Herman-Motcheyo).
+- 🏢 **Companies and labs**: support contracts, custom features (new algorithms, integration with your pipelines) and training are available. Contact: hermanmotcheyo@gmail.com
+
 ## Citing
 
 If you use `moofs` in academic work, please cite the software (GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff)) and the underlying algorithm papers (see the table above):
