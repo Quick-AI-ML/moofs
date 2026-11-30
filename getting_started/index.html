@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -484,6 +484,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/nsga2_sdr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-II/SDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/spea2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPEA2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/sparseea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SparseEA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -596,8 +680,8 @@
 <span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
     <span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-<span class="n">selector</span> <span class="o">=</span> <span class="n">MOFSSelector</span><span class="p">(</span><span class="n">algorithm</span><span class="o">=</span><span class="s2">&quot;mofs-rfga&quot;</span><span class="p">,</span> <span class="n">pop_size</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">max_evals</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
-                        <span class="n">strategy</span><span class="o">=</span><span class="s2">&quot;knee&quot;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">selector</span> <span class="o">=</span> <span class="n">MOFSSelector</span><span class="p">(</span><span class="n">algorithm</span><span class="o">=</span><span class="s2">"mofs-rfga"</span><span class="p">,</span> <span class="n">pop_size</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">max_evals</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
+                        <span class="n">strategy</span><span class="o">=</span><span class="s2">"knee"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">X_train_r</span> <span class="o">=</span> <span class="n">selector</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 <span class="n">X_test_r</span> <span class="o">=</span> <span class="n">selector</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
 
@@ -618,8 +702,8 @@
 <span class="n">problem2</span> <span class="o">=</span> <span class="n">FeatureSelectionProblem</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 <span class="n">r2</span> <span class="o">=</span> <span class="n">NSGA2</span><span class="p">(</span><span class="n">problem2</span><span class="p">,</span> <span class="n">pop_size</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">max_evals</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">compare</span><span class="p">({</span><span class="s2">&quot;MOFS-RFGA&quot;</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="s2">&quot;NSGA-II&quot;</span><span class="p">:</span> <span class="n">r2</span><span class="p">}))</span>
-<span class="n">plot_fronts</span><span class="p">({</span><span class="s2">&quot;MOFS-RFGA&quot;</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="s2">&quot;NSGA-II&quot;</span><span class="p">:</span> <span class="n">r2</span><span class="p">},</span> <span class="n">reference</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">compare</span><span class="p">({</span><span class="s2">"MOFS-RFGA"</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="s2">"NSGA-II"</span><span class="p">:</span> <span class="n">r2</span><span class="p">}))</span>
+<span class="n">plot_fronts</span><span class="p">({</span><span class="s2">"MOFS-RFGA"</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="s2">"NSGA-II"</span><span class="p">:</span> <span class="n">r2</span><span class="p">},</span> <span class="n">reference</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Evaluation budget</p>
@@ -676,10 +760,10 @@ hits still count, so budgets remain comparable across algorithms.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
