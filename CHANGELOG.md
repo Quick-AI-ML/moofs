@@ -4,6 +4,35 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- SPEA2 (Zitzler, Laumanns & Thiele, 2001): strength/raw fitness, k-th
+  nearest-neighbour density, iterative archive truncation that preserves
+  boundary solutions. Distances use normalized objectives by default
+  (`normalize=False` for raw distances as in PlatEMO).
+- SparseEA (Tian et al., 2020) for sparse, high-dimensional feature
+  selection: single-feature scoring, sparse initialisation, score-guided
+  crossover and mutation, duplicate removal. Precomputed `scores` can skip
+  the scoring step.
+- NSGA-II/SDR (Tian et al., 2019): NSGA-II with the Strengthened Dominance
+  Relation.
+- `MOFSSelector(algorithm=...)` accepts `"spea2"`, `"sparseea"` and
+  `"nsga2-sdr"`.
+- Documentation pages for the three new algorithms.
+- `CITATION.cff` and a BibTeX entry in the README.
+
+### Changed
+- Single algorithm registry (`moofs.algorithms.ALGORITHMS`) shared by the
+  package and `MOFSSelector`.
+- CI now tests Python 3.9 to 3.14.
+- Project URLs point to `github.com/Quick-AI-ML/moofs`.
+
+### Planned
+- MOEA/D, NSPSOFS, CMDPSOFS (completes the MOFS-RFGA comparison set).
+- Dataset loaders for the 20 UCI benchmarks of the reference paper.
+- Numerical validation campaign against published tables.
+
 ## [0.1.0] - 2026-08-01
 
 ### Added
