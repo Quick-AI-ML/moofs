@@ -8,8 +8,6 @@
 
 **Multi-Objective Optimization for Feature Selection**
 
-Created and maintained by **[Herman Motcheyo](https://github.com/Herman-Motcheyo)**.
-
 A Python library for multi-objective feature selection with a unified, scikit-learn compatible API. `moofs` searches for the best trade-offs between **classification error** and **number of selected features**, returns the full Pareto front, and lets you pick the subset that fits your needs.
 
 ## Installation
