@@ -8,6 +8,8 @@
 
 **Multi-Objective Optimization for Feature Selection**
 
+Created and maintained by **[Herman Motcheyo](https://herman-motcheyo.github.io/)**.
+
 A Python library for multi-objective feature selection with a unified, scikit-learn compatible API. `moofs` searches for the best trade-offs between **classification error** and **number of selected features**, returns the full Pareto front, and lets you pick the subset that fits your needs.
 
 ## Installation
@@ -47,8 +49,11 @@ pipe = Pipeline([
 |-----------|-----|---------|-----------|
 | **MOFS-RFGA** | `mofs-rfga` | Xue, Zhu & Neri (2023) | [paper](https://doi.org/10.1016/j.asoc.2023.109987) |
 | **NSGA-II** | `nsga2` | Deb, Pratap, Agarwal & Meyarivan (2002) | [paper](https://doi.org/10.1109/4235.996017) |
+| **NSGA-II/SDR** | `nsga2-sdr` | Tian, Cheng, Zhang, Su & Jin (2019) | [paper](https://doi.org/10.1109/TEVC.2018.2866854) |
+| **SPEA2** | `spea2` | Zitzler, Laumanns & Thiele (2001) | [report](https://doi.org/10.3929/ethz-a-004284029) |
+| **SparseEA** | `sparseea` | Tian, Zhang, Wang & Jin (2020) | [paper](https://doi.org/10.1109/TEVC.2019.2918140) |
 
-More algorithms from the MOFS literature (SparseEA, NSGA-II/SDR, SPEA2, MOEA/D, NSPSOFS, CMDPSOFS) are planned for upcoming releases — see the [CHANGELOG](CHANGELOG.md).
+SparseEA is the method of choice for wide datasets (hundreds of features or more) where good subsets are small. MOEA/D, NSPSOFS and CMDPSOFS are planned for the next release, completing the comparison set of the MOFS-RFGA paper — see the [CHANGELOG](CHANGELOG.md).
 
 ## Visualizing Pareto fronts
 
@@ -95,4 +100,14 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citing
 
-If you use `moofs` in academic work, please cite the underlying algorithm papers (see the table above). A citable software DOI is planned.
+If you use `moofs` in academic work, please cite the software (GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff)) and the underlying algorithm papers (see the table above):
+
+```bibtex
+@software{motcheyo_moofs,
+  author  = {Tcheneghon Motcheyo, Herman},
+  title   = {moofs: Multi-Objective Optimization for Feature Selection},
+  url     = {https://github.com/Quick-AI-ML/moofs},
+  version = {0.2.0},
+  year    = {2026}
+}
+```

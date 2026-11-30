@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use moofs in your research, please cite it as below, together with the papers of the algorithms you used."
+title: "moofs: Multi-Objective Optimization for Feature Selection"
+type: software
+authors:
+  - family-names: "Tcheneghon Motcheyo"
+    given-names: "Herman"
+    website: "https://herman-motcheyo.github.io/"
+repository-code: "https://github.com/Quick-AI-ML/moofs"
+url: "https://quick-ai-ml.github.io/moofs/"
+license: MIT
+version: "0.2.0"
+date-released: "2026-11-29"
+keywords:
+  - feature selection
+  - multi-objective optimization
+  - evolutionary algorithms
+  - scikit-learn
+  - Pareto front
