@@ -234,3 +234,6 @@ __marimo__/
 venv/
 
 herman/
+examples/
+docs/assets/tutorial/
+docs/assets/digits/

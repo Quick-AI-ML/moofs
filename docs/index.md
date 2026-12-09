@@ -4,7 +4,7 @@
 (MOFS) algorithms, built around a unified, scikit-learn compatible API.
 
 <figure markdown>
-  ![Moofs banner](assets/banner.jpeg){ width="100%" }
+  ![Moofs banner](assets/banner.jpeg){ width="70%" }
 </figure>
 ## The problem
 
@@ -97,7 +97,7 @@ from moofs import plot_fronts
 plot_fronts({"MOFS-RFGA": result_1, "NSGA-II": result_2}, reference=True)
 ```
 
-Continue to [Getting started](getting_started.md) for the full workflow,
+Continue to [Getting started](getting_started/index.md) for the full workflow,
 including the research-oriented API and Pareto-front comparison.
 
 ## Algorithms

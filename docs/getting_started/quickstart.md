@@ -1,15 +1,27 @@
-# Getting started
+# Quickstart
 
-## The scikit-learn way
+This page selects features on the breast cancer dataset shipped with
+scikit-learn (569 samples, 30 features) using `MOFSSelector`, the
+scikit-learn interface of moofs.
+
+## Load the data
 
 ```python
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
-from moofs import MOFSSelector, plot_selector
 
 data = load_breast_cancer(as_frame=True)
 X_train, X_test, y_train, y_test = train_test_split(
     data.data, data.target, test_size=0.3, random_state=0)
+```
+
+## Select features
+
+`MOFSSelector` runs the multi-objective search in `fit`, keeps the whole
+Pareto front, and picks one subset from it for `transform`.
+
+```python
+from moofs import MOFSSelector, plot_selector
 
 selector = MOFSSelector(algorithm="mofs-rfga", pop_size=60, max_evals=5000,
                         strategy="knee", random_state=0)
@@ -21,27 +33,34 @@ print(selector.pareto_front_)      # [error %, subset size] per solution
 plot_selector(selector)            # front + highlighted choice
 ```
 
-The `strategy` parameter picks the final subset from the front:
-`"knee"` (best normalized trade-off, default), `"min_error"`, or
-`"min_features"`.
+## Choose the subset
 
-## The research way
+The `strategy` parameter picks the final subset from the front:
+
+| `strategy` | Picks the subset with |
+|---|---|
+| `"knee"` (default) | the best normalized trade-off between error and size |
+| `"min_error"` | the lowest error |
+| `"min_features"` | the fewest features |
+
+The whole front stays available in `selector.pareto_front_` and
+`selector.pareto_masks_`, so you can also pick a subset yourself.
+
+## Use it in a pipeline
 
 ```python
-from moofs import (FeatureSelectionProblem, MOFSRFGA, NSGA2,
-                   compare, plot_fronts)
+from sklearn.pipeline import Pipeline
+from sklearn.neighbors import KNeighborsClassifier
 
-problem = FeatureSelectionProblem(X_train, y_train)
-r1 = MOFSRFGA(problem, pop_size=60, max_evals=5000, seed=0).run()
+pipe = Pipeline([
+    ("fs", MOFSSelector(max_evals=5000, random_state=0)),
+    ("clf", KNeighborsClassifier(n_neighbors=3)),
+]).fit(X_train, y_train)
 
-problem2 = FeatureSelectionProblem(X_train, y_train)
-r2 = NSGA2(problem2, pop_size=60, max_evals=5000, seed=0).run()
-
-print(compare({"MOFS-RFGA": r1, "NSGA-II": r2}))
-plot_fronts({"MOFS-RFGA": r1, "NSGA-II": r2}, reference=True)
+print(pipe.score(X_test, y_test))
 ```
 
-!!! note "Evaluation budget"
-    `max_evals` counts objective-function evaluations (maxFEs), the standard
-    budget unit of the MOFS literature. Evaluations are cached, and cache
-    hits still count, so budgets remain comparable across algorithms.
+## Next steps
+
+- Compare several algorithms in the [Research Workflow](research_workflow.md).
+- Follow a complete study in the [Tutorials](../tutorials/index.md).
