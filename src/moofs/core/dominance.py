@@ -54,7 +54,7 @@ def crowding_distance(front):
     F = population_F(front)
     dist = np.zeros(n)
     for m in range(F.shape[1]):
-        order = np.argsort(F[:, m])
+        order = np.argsort(F[:, m], kind="stable")
         fmin, fmax = F[order[0], m], F[order[-1], m]
         dist[order[0]] = dist[order[-1]] = np.inf
         if fmax - fmin == 0:

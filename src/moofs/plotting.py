@@ -34,7 +34,7 @@ def plot_pareto_front(result, label=None, ax=None, color=None, marker="o",
         label = getattr(result, "algorithm", None)
     if ax is None:
         _, ax = plt.subplots(figsize=(7, 5))
-    order = np.argsort(F[:, 1])
+    order = np.argsort(F[:, 1], kind="stable")
     F = F[order]
     ax.scatter(F[:, 1], F[:, 0], label=label, color=color or _COLORS[0],
                marker=marker, s=45, zorder=3)
@@ -64,7 +64,7 @@ def plot_fronts(results, ax=None, reference=False):
         _, ax = plt.subplots(figsize=(8, 5.5))
     for i, (name, res) in enumerate(results.items()):
         F = _as_F(res)
-        order = np.argsort(F[:, 1])
+        order = np.argsort(F[:, 1], kind="stable")
         F = F[order]
         c = _COLORS[i % len(_COLORS)]
         m = _MARKERS[i % len(_MARKERS)]
@@ -73,7 +73,7 @@ def plot_fronts(results, ax=None, reference=False):
         ax.plot(F[:, 1], F[:, 0], color=c, alpha=0.3, linewidth=1, zorder=2)
     if reference:
         R = merge_reference_front(*results.values())
-        R = R[np.argsort(R[:, 1])]
+        R = R[np.argsort(R[:, 1], kind="stable")]
         ax.plot(R[:, 1], R[:, 0], "k--", linewidth=1.2, alpha=0.7,
                 label="Reference front", zorder=1)
     _style(ax)

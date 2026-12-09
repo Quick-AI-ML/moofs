@@ -5,7 +5,7 @@ scikit-learn compatible API, Pareto-front visualization, and
 PlatEMO-compatible quality indicators.
 
 Algorithms: MOFS-RFGA (Xue, Zhu & Neri, 2023), NSGA-II (Deb et al., 2002),
-NSGA-II/SDR (Tian et al., 2019), SPEA2 (Zitzler, Laumanns & Thiele, 2001) and SparseEA (Tian et al., 2019).
+NSGA-II/SDR (Tian et al., 2019), SPEA2 (Zitzler, Laumanns & Thiele, 2001) and SparseEA (Tian et al., 2020).
 
 Quick start
 -----------

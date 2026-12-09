@@ -76,7 +76,7 @@ def hv(front, reference_front):
     keep = [i for i in range(len(An))
             if not any(dominates(An[j], An[i]) for j in range(len(An)) if j != i)]
     An = An[keep]
-    An = An[np.argsort(An[:, 0])]
+    An = An[np.argsort(An[:, 0], kind="stable")]
     score, prev = 0.0, 1.0
     for f1, f2 in An:
         if f2 < prev:
@@ -97,7 +97,7 @@ def hv_raw(front, reference_point):
     keep = [i for i in range(len(A))
             if not any(dominates(A[j], A[i]) for j in range(len(A)) if j != i)]
     A = A[keep]
-    A = A[np.argsort(A[:, 0])]
+    A = A[np.argsort(A[:, 0], kind="stable")]
     score, prev = 0.0, ref[1]
     for f1, f2 in A:
         if f2 < prev:

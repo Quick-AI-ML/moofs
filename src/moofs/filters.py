@@ -52,7 +52,7 @@ def relieff(X, y, n_neighbors=10, sample_size=None, random_state=None):
             if len(members) == 0:
                 continue
             k = min(n_neighbors, len(members))
-            nearest = members[np.argsort(dists[members])[:k]]
+            nearest = members[np.argsort(dists[members], kind="stable")[:k]]
             diff = np.abs(Xn[nearest] - xi).mean(axis=0)
             if c == ya[i]:
                 weights -= diff / len(idx)
