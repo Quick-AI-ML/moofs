@@ -60,6 +60,11 @@ nav:
       - SPEA2: algorithms/spea2.md
       - SparseEA: algorithms/sparseea.md
   - API reference: api.md
+  - Contributing:
+      - contributing/index.md
+      - Code: contributing/code.md
+      - Documentation: contributing/documentation.md
+      - Writing Guide: contributing/writing.md
 plugins:
   - search
   - mkdocstrings:
