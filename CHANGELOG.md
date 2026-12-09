@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Seeded runs now give identical results across NumPy versions. Ties are
+  broken with stable sorts (crowding distance, ReliefF neighbours, metrics
+  and plots); NumPy's default sort orders ties differently in 1.x and 2.x.
+  Seeded results can differ from those of 0.2.0.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
