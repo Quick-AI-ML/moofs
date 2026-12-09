@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build", "twine"]
-docs = ["mkdocs>=1.6", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.25"]
+docs = ["zensical>=0.1.6", "mkdocstrings-python>=1.10"]
 
 [project.urls]
 Homepage = "https://github.com/Quick-AI-ML/moofs"
