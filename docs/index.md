@@ -106,8 +106,13 @@ including the research-oriented API and Pareto-front comparison.
 |---|---|---|---|
 | [MOFS-RFGA](algorithms/mofs_rfga.md) | Xue, Zhu & Neri | Applied Soft Computing, 2023 | [DOI](https://doi.org/10.1016/j.asoc.2023.109987) |
 | [NSGA-II](algorithms/nsga2.md) | Deb, Pratap, Agarwal & Meyarivan | IEEE TEVC, 2002 | [DOI](https://doi.org/10.1109/4235.996017) |
+| [NSGA-II/SDR](algorithms/nsga2_sdr.md) | Tian, Cheng, Zhang, Su & Jin | IEEE TEVC, 2019 | [DOI](https://doi.org/10.1109/TEVC.2018.2866854) |
+| [SPEA2](algorithms/spea2.md) | Zitzler, Laumanns & Thiele | TIK Report 103, ETH Zurich, 2001 | [DOI](https://doi.org/10.3929/ethz-a-004284029) |
+| [SparseEA](algorithms/sparseea.md) | Tian, Zhang, Wang & Jin | IEEE TEVC, 2020 | [DOI](https://doi.org/10.1109/TEVC.2019.2918140) |
 
-Additional algorithms from the MOFS literature are planned; see the
+SparseEA is the method of choice for wide datasets (hundreds of features or
+more) where good subsets are small. MOEA/D, NSPSOFS and CMDPSOFS are planned
+for the next release; see the
 [changelog](https://github.com/quick-ai-ml/moofs/blob/main/CHANGELOG.md).
 
 ## Evaluation protocol
