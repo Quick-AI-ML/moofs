@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Handwritten digits tutorial (`docs/tutorials/digits.md`) with reproducible
+  script (`examples/digits_tutorial.py`) and notebook
+  (`examples/digits_tutorial.ipynb`).
+
 ### Fixed
 - Seeded runs now give identical results across NumPy versions. Ties are
   broken with stable sorts (crowding distance, ReliefF neighbours, metrics
